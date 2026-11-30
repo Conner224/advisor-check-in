@@ -8,115 +8,71 @@
   :root {
     --bg: #ffffff;
     --panel: #f4f4f6;
-    --row: #e8e8ec;
     --card: #ffffff;
-    --line: #e8e8ec;
-    --text: #000000;
+    --line: #e4e4e8;
+    --text: #111111;
     --muted: #5c6670;
-    --blue: #3e6be2;
     --good: #1ba949;
-    --goodbg: #e7f6ec;
     --bad: #e31937;
-    --badbg: #fdecef;
-    --shadow: 0 12px 22px rgba(14, 28, 46, 0.08);
   }
   html[data-mode="dark"] {
     --bg: #16161a;
     --panel: #2e2e32;
-    --row: #3a3a3e;
-    --card: #16161a;
+    --card: #1c1c20;
     --line: #3a3a3e;
     --text: #f4f4f6;
     --muted: #c5cdd4;
-    --blue: #c5cdd4;
     --good: #3ddc72;
-    --goodbg: #143322;
     --bad: #ff5c6c;
-    --badbg: #3a1520;
-    --shadow: 0 12px 22px rgba(0, 0, 0, 0.35);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
+  body {
     background: var(--bg);
     color: var(--text);
-    font: 14.5px/1.45 "Segoe UI", "Universal Sans Text", sans-serif;
+    font: 14.5px/1.45 "Segoe UI", sans-serif;
   }
-  button, input, select, textarea { font: inherit; color: var(--text); }
-  .page { max-width: 1120px; margin: 0 auto; padding: 28px 28px 64px; }
-  .top {
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
-    margin-bottom: 18px;
-  }
-  h1 { font-size: 32px; font-weight: 560; letter-spacing: -0.03em; }
-  .meta { color: var(--muted); text-align: right; font-size: 13.5px; }
-  .meta strong { color: var(--text); }
-  .mode {
-    display: inline-flex; align-items: center; gap: 8px;
-    margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
+  .page { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
+  h1 { font-size: 30px; font-weight: 560; letter-spacing: -0.03em; }
+  .meta { color: var(--muted); text-align: right; font-size: 13px; }
+  .mode { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
   .switch { position: relative; width: 36px; height: 20px; }
   .switch input { opacity: 0; width: 0; height: 0; }
-  .track {
-    position: absolute; inset: 0; background: var(--row); border-radius: 99px; cursor: pointer;
-  }
-  .thumb {
-    position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
-    background: var(--text); border-radius: 50%; transition: transform 160ms ease;
-  }
+  .track { position: absolute; inset: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 99px; cursor: pointer; }
+  .thumb { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; background: var(--text); border-radius: 50%; transition: transform 160ms ease; }
   .switch input:checked + .track .thumb { transform: translateX(16px); }
   .banner {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-    padding: 14px 16px; margin-bottom: 16px; color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    color: var(--muted);
   }
   .banner b { color: var(--text); }
-  .viewbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tabs button, .btn, select {
-    border: 1px solid var(--line); background: var(--panel); color: var(--text);
-    border-radius: 10px; padding: 10px 14px; cursor: pointer;
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; min-width: 860px; }
+  th, td { text-align: right; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    background: var(--panel);
   }
-  .tabs button.on, .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-  select { min-width: 220px; }
-  .panel {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-    padding: 18px; margin-bottom: 14px;
-  }
-  .empty {
-    text-align: center; color: var(--muted); padding: 48px 20px; font-size: 16px;
-  }
-  .grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 14px; }
-  @media (max-width: 800px) { .grid, .metrics { grid-template-columns: 1fr !important; } }
-  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
-  .metric {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px;
-  }
-  .metric span { display: block; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-  .metric strong { display: block; font-size: 28px; margin-top: 6px; }
-  .grade {
-    font-size: 42px; font-weight: 750; letter-spacing: -0.04em; color: var(--muted);
-  }
-  .goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
-  .goal { background: var(--card); border-radius: 10px; padding: 12px; }
-  .goal b { display: block; font-size: 18px; margin-top: 4px; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
-  .tab-panel { display: none; }
-  .tab-panel.on { display: block; }
-  textarea {
-    width: 100%; min-height: 90px; margin-top: 8px; padding: 12px;
-    border-radius: 10px; border: 1px solid var(--line); background: var(--card); resize: vertical;
-  }
-  label.f { display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 800px) { .split, .goals { grid-template-columns: 1fr; } }
+  td.metric { font-weight: 650; }
+  td.val { color: var(--muted); font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
 </style>
 </head>
 <body>
 <div class="page">
   <div class="top">
-    <h1>Advisor Check-in</h1>
+    <div>
+      <h1>Advisor Check-in</h1>
+    </div>
     <div class="meta">
       <label class="mode">
         Light
@@ -127,117 +83,51 @@
         Dark
       </label>
       <br />
-      <strong id="quarterLabel">No quarter loaded</strong><br />
-      <span id="weekLabel">No weekly data on this page</span>
+      <strong>No report connected</strong><br />
+      Updated never
     </div>
   </div>
 
   <div class="banner">
-    <b>Empty shell.</b> This page is a layout only. Advisor names, orders, demos, and other store numbers are not published here.
+    <b>This page cannot pull your reports.</b>
+    A GitHub Page is a public file. It cannot sign into Tesla reporting, and these figures should not be published here.
+    Week to date, last week, month to date, quarter to date, and last quarter stay blank until the scorecard lives somewhere that can see the report without putting it on the public internet.
   </div>
 
-  <div class="viewbar">
-    <select id="advisor" aria-label="Advisor">
-      <option value="">No advisors loaded</option>
-    </select>
-    <div class="tabs" role="tablist">
-      <button type="button" class="on" data-tab="checkin">Advisor</button>
-      <button type="button" data-tab="store">Store</button>
-      <button type="button" data-tab="team">Team</button>
-      <button type="button" data-tab="notes">Notes</button>
-    </div>
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Week to date</th>
+          <th>Last week</th>
+          <th>Month to date</th>
+          <th>Quarter to date</th>
+          <th>Last quarter</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="metric">Gross orders with FSD attached</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td></tr>
+        <tr><td class="metric">Net orders</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td></tr>
+        <tr><td class="metric">Demo drives completed</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td></tr>
+        <tr><td class="metric">PDC</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td></tr>
+        <tr><td class="metric">DDFU</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td></tr>
+        <tr><td class="metric">FSD demo</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td></tr>
+        <tr><td class="metric">7-day demo drive to order</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td><td class="val">—</td></tr>
+      </tbody>
+    </table>
   </div>
-
-  <section class="tab-panel on" id="tab-checkin">
-    <div class="metrics">
-      <div class="metric"><span>Orders</span><strong>—</strong></div>
-      <div class="metric"><span>Demos</span><strong>—</strong></div>
-      <div class="metric"><span>FSD attach</span><strong>—</strong></div>
-    </div>
-    <div class="grid">
-      <div class="panel">
-        <div class="grade">No grade</div>
-        <p style="color:var(--muted);margin-top:8px">On track needs a data pack. Nothing is loaded.</p>
-        <div class="goals">
-          <div class="goal"><span>Orders</span><b>—</b></div>
-          <div class="goal"><span>Demos</span><b>—</b></div>
-          <div class="goal"><span>FSD</span><b>—</b></div>
-        </div>
-      </div>
-      <div class="panel">
-        <label class="f">Final grade</label>
-        <select id="finalTrack" disabled style="width:100%;margin-top:10px">
-          <option>Pick after data is loaded</option>
-        </select>
-        <p style="color:var(--muted);margin-top:12px">Grade picks stay in this browser only. Nothing is uploaded.</p>
-      </div>
-    </div>
-    <div class="panel empty">Select an advisor after a data pack is added. This public page does not include one.</div>
-  </section>
-
-  <section class="tab-panel" id="tab-store">
-    <div class="panel empty">Store week is empty. No location totals are on this page.</div>
-  </section>
-
-  <section class="tab-panel" id="tab-team">
-    <div class="panel">
-      <table>
-        <thead><tr><th>Advisor</th><th>Orders</th><th>Demos</th><th>FSD</th><th>Grade</th></tr></thead>
-        <tbody><tr><td colspan="5" style="color:var(--muted);text-align:center;padding:28px">No team rows loaded</td></tr></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="tab-panel" id="tab-notes">
-    <div class="panel">
-      <div class="split">
-        <div>
-          <label class="f">What is going well</label>
-          <textarea id="well" placeholder="Notes stay in this browser only."></textarea>
-        </div>
-        <div>
-          <label class="f">Where to focus</label>
-          <textarea id="focus" placeholder="Notes stay in this browser only."></textarea>
-        </div>
-      </div>
-      <p id="noteStatus" style="color:var(--muted);margin-top:12px">Notes are saved only in this browser. They are not sent anywhere.</p>
-    </div>
-  </section>
 </div>
 <script>
-  const tabs = document.querySelectorAll("[data-tab]");
-  tabs.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      tabs.forEach((b) => b.classList.remove("on"));
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("on"));
-      btn.classList.add("on");
-      document.getElementById("tab-" + btn.dataset.tab).classList.add("on");
-    });
-  });
-
   const mode = document.getElementById("modeSwitch");
-  const saved = localStorage.getItem("checkin-mode");
-  if (saved === "dark") {
+  if (localStorage.getItem("checkin-mode") === "dark") {
     document.documentElement.dataset.mode = "dark";
     mode.checked = true;
   }
   mode.addEventListener("change", () => {
-    const next = mode.checked ? "dark" : "light";
-    if (next === "dark") document.documentElement.dataset.mode = "dark";
+    if (mode.checked) document.documentElement.dataset.mode = "dark";
     else delete document.documentElement.dataset.mode;
-    localStorage.setItem("checkin-mode", next);
-  });
-
-  const noteStatus = document.getElementById("noteStatus");
-  ["well", "focus"].forEach((id) => {
-    const field = document.getElementById(id);
-    const key = "checkin-note-" + id;
-    const prior = localStorage.getItem(key);
-    if (prior) field.value = prior;
-    field.addEventListener("input", () => {
-      localStorage.setItem(key, field.value);
-      noteStatus.textContent = "Saved in this browser. Not sent anywhere.";
-    });
+    localStorage.setItem("checkin-mode", mode.checked ? "dark" : "light");
   });
 </script>
 </body>
