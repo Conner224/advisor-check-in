@@ -164,8 +164,6 @@
     <div class="tabs" role="tablist">
       <button type="button" class="on" data-tab="checkin">Advisor</button>
       <button type="button" data-tab="store">Store</button>
-      <button type="button" data-tab="team">Team</button>
-      <button type="button" data-tab="notes">Notes</button>
     </div>
   </div>
 
@@ -211,24 +209,6 @@
     <div class="panel empty">Nothing is loaded for the selected store metric.</div>
   </section>
 
-  <section class="tab-panel" id="tab-team">
-    <div class="panel empty" id="teamEmpty">Team view is empty for this metric.</div>
-  </section>
-
-  <section class="tab-panel" id="tab-notes">
-    <div class="panel">
-      <div class="split">
-        <div>
-          <label class="f">What is going well</label>
-          <textarea id="well" placeholder="Notes stay in this browser only."></textarea>
-        </div>
-        <div>
-          <label class="f">Where to focus</label>
-          <textarea id="focus" placeholder="Notes stay in this browser only."></textarea>
-        </div>
-      </div>
-    </div>
-  </section>
 </div>
 <script>
   const periods = ["Week to date", "Last week", "Month to date", "Quarter to date", "Last quarter"];
@@ -271,7 +251,6 @@
     paintGrade(document.getElementById("storeGrade"), storeFinal);
     document.getElementById("gradeNote").textContent = who + " · " + name + ".";
     document.getElementById("storeNote").textContent = "Naperville · " + name + ".";
-    document.getElementById("teamEmpty").textContent = "Team view is empty for " + name + ".";
   }
 
   document.getElementById("finalTrack").addEventListener("change", () => {
@@ -308,11 +287,6 @@
     localStorage.setItem("checkin-mode", mode.checked ? "dark" : "light");
   });
 
-  ["well", "focus"].forEach((id) => {
-    const el = document.getElementById(id);
-    el.value = localStorage.getItem("checkin-" + id) || "";
-    el.addEventListener("input", () => localStorage.setItem("checkin-" + id, el.value));
-  });
 </script>
 </body>
 </html>
