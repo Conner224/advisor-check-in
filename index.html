@@ -121,6 +121,16 @@
 
   <div class="viewbar">
     <label class="select">
+      <select id="advisor" aria-label="Advisor">
+        <option>Christian</option>
+        <option>Jess</option>
+        <option>Donna</option>
+        <option>Strah</option>
+        <option>Brian</option>
+        <option>Colin</option>
+      </select>
+    </label>
+    <label class="select">
       <select id="metric" aria-label="Metric">
         <option>Gross orders with FSD attached</option>
         <option>Net orders</option>
@@ -197,6 +207,7 @@
 <script>
   const periods = ["Week to date", "Last week", "Month to date", "Quarter to date", "Last quarter"];
   const metric = document.getElementById("metric");
+  const advisor = document.getElementById("advisor");
 
   function cardsFor(id) {
     document.getElementById(id).innerHTML = periods.map((period) =>
@@ -206,14 +217,16 @@
 
   function paint() {
     const name = metric.value;
+    const who = advisor.value;
     cardsFor("periodCards");
     cardsFor("storeCards");
-    document.getElementById("gradeNote").textContent = "No data loaded for " + name + ".";
+    document.getElementById("gradeNote").textContent = "No data loaded for " + who + " · " + name + ".";
     document.getElementById("storeNote").textContent = "No store data loaded for " + name + ".";
     document.getElementById("teamEmpty").textContent = "Team view is empty for " + name + ".";
   }
 
   metric.addEventListener("change", paint);
+  advisor.addEventListener("change", paint);
   paint();
 
   const tabs = document.querySelectorAll("[data-tab]");
