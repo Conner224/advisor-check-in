@@ -14,6 +14,8 @@
     --text: #000000;
     --muted: #5c6670;
     --blue: #3e6be2;
+    --good: #1ba949;
+    --bad: #e31937;
   }
   html[data-mode="dark"] {
     --bg: #16161a;
@@ -24,6 +26,8 @@
     --text: #f4f4f6;
     --muted: #c5cdd4;
     --blue: #c5cdd4;
+    --good: #3ddc72;
+    --bad: #ff5c6c;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -85,6 +89,10 @@
   .metric span { display: block; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
   .metric strong { display: block; font-size: 28px; margin-top: 6px; }
   .grade { font-size: 42px; font-weight: 750; letter-spacing: -0.04em; color: var(--muted); }
+  .grade.on { color: var(--good); }
+  .grade.off { color: var(--bad); }
+  select.on-sel { border-color: var(--good); color: var(--good); }
+  select.off-sel { border-color: var(--bad); color: var(--bad); }
   .tab-panel { display: none; }
   .tab-panel.on { display: block; }
   textarea {
@@ -153,13 +161,16 @@
     <div class="metrics" id="periodCards"></div>
     <div class="grid">
       <div class="panel">
-        <div class="grade" id="grade">No grade</div>
+        <label class="f">Grade</label>
+        <div class="grade" id="grade">Pick a grade</div>
         <p id="gradeNote" style="color:var(--muted);margin-top:8px">No data loaded for this metric.</p>
       </div>
       <div class="panel">
         <label class="f">Final grade</label>
-        <select id="finalTrack" disabled style="width:100%;margin-top:10px">
-          <option>Pick after data is loaded</option>
+        <select id="finalTrack" style="width:100%;margin-top:10px">
+          <option value="">Pick final grade</option>
+          <option value="ON">On track</option>
+          <option value="OFF">Off track</option>
         </select>
         <p style="color:var(--muted);margin-top:12px">Saved only in this browser. It is not sent anywhere.</p>
       </div>
@@ -171,13 +182,16 @@
     <div class="metrics" id="storeCards"></div>
     <div class="grid">
       <div class="panel">
-        <div class="grade">No grade</div>
+        <label class="f">Grade</label>
+        <div class="grade" id="storeGrade">Pick a grade</div>
         <p id="storeNote" style="color:var(--muted);margin-top:8px">No store data loaded for this metric.</p>
       </div>
       <div class="panel">
         <label class="f">Final grade</label>
-        <select disabled style="width:100%;margin-top:10px">
-          <option>Pick after data is loaded</option>
+        <select id="storeFinal" style="width:100%;margin-top:10px">
+          <option value="">Pick final grade</option>
+          <option value="ON">On track</option>
+          <option value="OFF">Off track</option>
         </select>
         <p style="color:var(--muted);margin-top:12px">Saved only in this browser. It is not sent anywhere.</p>
       </div>
@@ -215,16 +229,47 @@
     ).join("");
   }
 
+  function paintGrade(el, select) {
+    const value = select.value;
+    el.classList.remove("on", "off");
+    select.classList.remove("on-sel", "off-sel");
+    if (value === "ON") {
+      el.textContent = "On track";
+      el.classList.add("on");
+      select.classList.add("on-sel");
+    } else if (value === "OFF") {
+      el.textContent = "Off track";
+      el.classList.add("off");
+      select.classList.add("off-sel");
+    } else {
+      el.textContent = "Pick a grade";
+    }
+  }
+
   function paint() {
     const name = metric.value;
     const who = advisor.value;
     cardsFor("periodCards");
     cardsFor("storeCards");
-    document.getElementById("gradeNote").textContent = "No data loaded for " + who + " · " + name + ".";
-    document.getElementById("storeNote").textContent = "No store data loaded for " + name + ".";
+    const finalTrack = document.getElementById("finalTrack");
+    const storeFinal = document.getElementById("storeFinal");
+    finalTrack.value = localStorage.getItem("checkin-grade-" + who) || "";
+    storeFinal.value = localStorage.getItem("checkin-grade-store") || "";
+    paintGrade(document.getElementById("grade"), finalTrack);
+    paintGrade(document.getElementById("storeGrade"), storeFinal);
+    document.getElementById("gradeNote").textContent = who + " · " + name + ".";
+    document.getElementById("storeNote").textContent = "Store · " + name + ".";
     document.getElementById("teamEmpty").textContent = "Team view is empty for " + name + ".";
   }
 
+  document.getElementById("finalTrack").addEventListener("change", () => {
+    localStorage.setItem("checkin-grade-" + advisor.value, document.getElementById("finalTrack").value);
+    paint();
+  });
+  document.getElementById("storeFinal").addEventListener("change", () => {
+    localStorage.setItem("checkin-grade-store", document.getElementById("storeFinal").value);
+    paint();
+  });
   metric.addEventListener("change", paint);
   advisor.addEventListener("change", paint);
   paint();
