@@ -67,6 +67,17 @@
   }
   .tabs button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
   select { min-width: 280px; }
+  .store-name {
+    display: none;
+    min-width: 280px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 700;
+  }
+  body[data-view="store"] #advisorPick { display: none; }
+  body[data-view="store"] .store-name { display: block; }
   .select { position: relative; }
   .select select { appearance: none; padding-right: 36px; width: 100%; }
   .select::after {
@@ -128,7 +139,8 @@
   </div>
 
   <div class="viewbar">
-    <label class="select">
+    <div class="store-name" id="storeName">Naperville</div>
+    <label class="select" id="advisorPick">
       <select id="advisor" aria-label="Advisor">
         <option>Christian</option>
         <option>Jess</option>
@@ -258,7 +270,7 @@
     paintGrade(document.getElementById("grade"), finalTrack);
     paintGrade(document.getElementById("storeGrade"), storeFinal);
     document.getElementById("gradeNote").textContent = who + " · " + name + ".";
-    document.getElementById("storeNote").textContent = "Store · " + name + ".";
+    document.getElementById("storeNote").textContent = "Naperville · " + name + ".";
     document.getElementById("teamEmpty").textContent = "Team view is empty for " + name + ".";
   }
 
@@ -281,6 +293,7 @@
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("on"));
       btn.classList.add("on");
       document.getElementById("tab-" + btn.dataset.tab).classList.add("on");
+      document.body.dataset.view = btn.dataset.tab === "store" ? "store" : "advisor";
     });
   });
 
